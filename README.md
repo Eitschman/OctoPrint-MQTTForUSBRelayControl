@@ -1,7 +1,11 @@
 # MQTT for USB Relay Control
 
-An event-driven OctoPrint companion that exposes the relays configured by
-USB Relay Control through the existing OctoPrint-MQTT connection.
+Control your 3D printer's USB relays from Home Assistant using MQTT and automatic
+device discovery.
+
+MQTT for USB Relay Control bridges the existing OctoPrint USB Relay Control and
+OctoPrint-MQTT plugins without requiring additional hardware, MQTT connections or
+manual Home Assistant YAML configuration.
 
 **Stable release: [0.1.0](https://github.com/Eitschman/OctoPrint-MQTTForUSBRelayControl/releases/tag/0.1.0).**
 The owner confirms human review, successful real-hardware use and installation from
@@ -11,10 +15,32 @@ Official OctoPrint Plugin Repository registration was submitted on 2026-11-27
 in [PR #1523](https://github.com/OctoPrint/plugins.octoprint.org/pull/1523)
 and is awaiting review.
 
+## Typical use cases
+
+- Automate 3D printer enclosure lighting.
+- Control printer enclosure ventilation and exhaust fans.
+- Expose USB relay channels as Home Assistant switches, lights or fans.
+- Integrate supported USB HID relays into smart home automations.
+- Control and monitor OctoPrint USB relays through MQTT.
+
+## Key features
+
+- Automatic Home Assistant MQTT discovery.
+- Relay state feedback verified by controller readback.
+- Independent control of configured relay channels.
+- Event-driven operation without hardware polling.
+- Reuses the existing OctoPrint-MQTT connection.
+- No additional USB drivers required by this companion.
+- Works with Docker-based OctoPrint when USB Relay Control already has working USB access.
+
+Switch, Light and Fan entities provide binary ON/OFF control. Controller readback
+confirms reported relay state bits, not electrical power at the connected load.
+
 The companion uses existing relay objects and MQTT helpers. It never opens USB
 or a second MQTT connection, polls hardware, changes the original plugin on disk,
-or calls another plugin over HTTP. ON and OFF are verified by reading the actual
-relay state. Unknown state stays unknown. Retained commands are rejected.
+or calls another plugin over HTTP. ON and OFF are verified by reading the
+controller-reported relay state. Unknown state stays unknown. Retained commands
+are rejected.
 
 MQTT helper acceptance does not prove delivery. Subscriptions use the upstream
 helper's effective QoS 0. Publications request QoS 0, retained storage and no offline
